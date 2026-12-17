@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos ご提案｜物流会社様 コーポレートサイト制作</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#15222E;
+    --navy2:#1F3346;
+    --steel:#5B7A91;
+    --amber:#E8A33D;
+    --timber:#8A6D4B;
+    --paper:#F4F1EA;
+    --paper2:#EAE4D6;
+    --ink:#1C2126;
+    --white:#FFFFFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Noto Sans JP',sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.85;
+    font-weight:400;
+  }
+  h1,h2,h3,.serif{
+    font-family:'Shippori Mincho',serif;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+  .tag{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:12px;
+    letter-spacing:.18em;
+    color:var(--amber);
+    font-weight:700;
+    margin-bottom:18px;
+  }
+  .tag::before{
+    content:"";
+    width:28px;height:1px;
+    background:var(--amber);
+    display:inline-block;
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 26px),
+      linear-gradient(180deg, var(--navy) 0%, var(--navy2) 100%);
+    color:var(--paper);
+    overflow:hidden;
+    padding:96px 0 120px;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    left:0;right:0;bottom:0;
+    height:90px;
+    background:linear-gradient(0deg, var(--paper), transparent);
+  }
+  .hero-inner{
+    position:relative;
+    z-index:2;
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:48px;
+    align-items:center;
+  }
+  @media(max-width:860px){
+    .hero-inner{grid-template-columns:1fr;}
+  }
+  .hero h1{
+    font-size:clamp(28px,4.2vw,46px);
+    font-weight:600;
+    line-height:1.65;
+    margin-bottom:28px;
+    letter-spacing:.02em;
+  }
+  .hero h1 span{
+    color:var(--amber);
+  }
+  .hero p.lead{
+    font-size:15px;
+    color:#C9D2D9;
+    max-width:460px;
+    font-weight:300;
+  }
+  .hero .from{
+    margin-top:44px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .hero .from .logo{
+    width:46px;height:46px;
+    border:1px solid var(--amber);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Shippori Mincho',serif;
+    font-weight:800;
+    color:var(--amber);
+    font-size:17px;
+    flex-shrink:0;
+  }
+  .hero .from .label{
+    font-size:11px;letter-spacing:.14em;color:#9FB0BC;
+  }
+  .hero .from .name{
+    font-size:14px;font-weight:700;color:var(--white);
+  }
+
+  /* route diagram */
+  .route{
+    position:relative;
+    height:260px;
+  }
+  .route-line{
+    position:absolute;
+    left:5%;right:5%;top:50%;
+    height:2px;
+    background:repeating-linear-gradient(90deg, var(--steel) 0 10px, transparent 10px 18px);
+    transform:translateY(-50%);
+  }
+  .node{
+    position:absolute;
+    top:50%;
+    transform:translate(-50%,-50%);
+    width:16px;height:16px;
+    border-radius:50%;
+    background:var(--amber);
+    box-shadow:0 0 0 6px rgba(232,163,61,0.15);
+  }
+  .node.alt{background:var(--paper);box-shadow:0 0 0 6px rgba(244,241,234,0.12);}
+  .node-label{
+    position:absolute;
+    top:calc(50% + 20px);
+    transform:translateX(-50%);
+    font-size:11px;
+    color:#B7C3CC;
+    white-space:nowrap;
+    letter-spacing:.05em;
+  }
+  .truck{
+    position:absolute;
+    top:50%;
+    left:38%;
+    transform:translate(-50%,-50%);
+    width:52px;height:28px;
+  }
+  .truck .cab{
+    position:absolute;right:0;top:4px;
+    width:16px;height:16px;
+    background:var(--navy2);
+    border:1.5px solid var(--amber);
+  }
+  .truck .box{
+    position:absolute;left:0;top:0;
+    width:34px;height:20px;
+    background:var(--navy2);
+    border:1.5px solid var(--steel);
+  }
+  .truck .wheel{
+    position:absolute;bottom:-5px;
+    width:8px;height:8px;border-radius:50%;
+    background:var(--amber);
+  }
+  .truck .wheel.w1{left:4px;}
+  .truck .wheel.w2{left:26px;}
+
+  /* ===== SECTION COMMON ===== */
+  section{padding:100px 0;}
+  .sec-head{
+    max-width:720px;
+    margin-bottom:56px;
+  }
+  .sec-head h2{
+    font-size:clamp(24px,3vw,34px);
+    font-weight:600;
+    line-height:1.6;
+  }
+  .sec-head p{
+    margin-top:18px;
+    color:#45505A;
+    font-size:15px;
+  }
+
+  /* ===== UNDERSTANDING ===== */
+  .understand{
+    background:var(--paper);
+  }
+  .understand-box{
+    background:var(--white);
+    border:1px solid #DED6C3;
+    border-left:5px solid var(--amber);
+    padding:44px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:36px;
+  }
+  @media(max-width:760px){
+    .understand-box{grid-template-columns:1fr;padding:30px;}
+  }
+  .understand-box .col h3{
+    font-size:14px;
+    letter-spacing:.1em;
+    color:var(--timber);
+    margin-bottom:14px;
+    font-weight:700;
+    font-family:'Noto Sans JP',sans-serif;
+  }
+  .understand-box .col p{
+    font-size:14.5px;
+    color:#333;
+  }
+  .understand-box .divider{
+    width:1px;background:#E2DACB;
+  }
+
+  /* ===== VALUE CARDS ===== */
+  .value{
+    background:linear-gradient(180deg, var(--navy) 0%, var(--navy2) 100%);
+    color:var(--paper);
+  }
+  .value .sec-head p{color:#B9C4CC;}
+  .value .sec-head h2{color:var(--white);}
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+  }
+  @media(max-width:900px){
+    .cards{grid-template-columns:repeat(2,1fr);}
+  }
+  @media(max-width:600px){
+    .cards{grid-template-columns:1fr;}
+  }
+  .card{
+    background:rgba(255,255,255,0.035);
+    border:1px solid rgba(255,255,255,0.1);
+    padding:34px 28px;
+    position:relative;
+  }
+  .card .num{
+    font-family:'Shippori Mincho',serif;
+    font-size:13px;
+    color:var(--amber);
+    letter-spacing:.1em;
+    margin-bottom:18px;
+    display:block;
+  }
+  .card h3{
+    font-size:18px;
+    font-weight:600;
+    margin-bottom:14px;
+    color:var(--white);
+    line-height:1.5;
+  }
+  .card p{
+    font-size:13.5px;
+    color:#B9C4CC;
+  }
+
+  /* ===== SCHEDULE ===== */
+  .schedule{
+    background:var(--paper2);
+  }
+  .timeline{
+    position:relative;
+    padding-left:28px;
+    border-left:2px solid var(--timber);
+  }
+  .tl-item{
+    position:relative;
+    padding-bottom:48px;
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:"";
+    position:absolute;
+    left:-35px;top:2px;
+    width:12px;height:12px;
+    border-radius:50%;
+    background:var(--amber);
+    border:3px solid var(--paper2);
+    outline:2px solid var(--timber);
+  }
+  .tl-item .month{
+    font-size:12px;
+    letter-spacing:.1em;
+    color:var(--timber);
+    font-weight:700;
+    margin-bottom:6px;
+  }
+  .tl-item h3{
+    font-size:17px;
+    font-weight:600;
+    margin-bottom:8px;
+  }
+  .tl-item p{
+    font-size:14px;
+    color:#45505A;
+    max-width:620px;
+  }
+
+  /* ===== CLOSING ===== */
+  .closing{
+    background:
+      radial-gradient(circle at 20% 20%, rgba(232,163,61,0.08), transparent 45%),
+      var(--navy);
+    color:var(--paper);
+    text-align:center;
+    padding:120px 0;
+  }
+  .closing h2{
+    font-size:clamp(26px,4vw,38px);
+    font-weight:600;
+    margin-bottom:22px;
+    line-height:1.6;
+  }
+  .closing h2 span{color:var(--amber);}
+  .closing p{
+    color:#B9C4CC;
+    font-size:14.5px;
+    max-width:560px;
+    margin:0 auto 42px;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    background:var(--amber);
+    color:var(--navy);
+    font-weight:700;
+    padding:18px 40px;
+    font-size:14.5px;
+    letter-spacing:.06em;
+    text-decoration:none;
+    transition:transform .2s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .closing .footnote{
+    margin-top:50px;
+    font-size:12px;
+    color:#7E8E99;
+    letter-spacing:.05em;
+  }
+
+  .fleet-strip{
+    display:flex;
+    gap:6px;
+    margin-top:30px;
+    flex-wrap:wrap;
+  }
+  .fleet-strip span{
+    width:10px;height:22px;
+    background:var(--steel);
+    opacity:.5;
+  }
+  .fleet-strip span:nth-child(4n){background:var(--amber);opacity:1;}
+
+</style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="tag">KAIROS PROPOSAL</div>
+        <h1>建材を運ぶように、<br>一本ずつ、丁寧に<span>信頼</span>を組み上げる。</h1>
+        <p class="lead">
+          東大阪・大東を拠点に、住宅建材物流を支えてこられた貴社の歩みを、
+          取引先の皆様に正しく、温かく伝えるためのコーポレートサイトを、
+          Kairosよりご提案いたします。
+        </p>
+        <div class="from">
+          <div class="logo">K</div>
+          <div>
+            <div class="label">PROPOSAL FROM</div>
+            <div class="name">Kairos（Web制作・システム開発チーム）</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="route">
+        <div class="route-line"></div>
+        <div class="node" style="left:8%;"></div>
+        <div class="node-label" style="left:8%;">拠点1</div>
+        <div class="node alt" style="left:38%;"></div>
+        <div class="node-label" style="left:38%;">拠点2</div>
+        <div class="node" style="left:68%;"></div>
+        <div class="node-label" style="left:68%;">拠点3</div>
+        <div class="node alt" style="left:92%;"></div>
+        <div class="node-label" style="left:92%;">拠点4</div>
+        <div class="truck">
+          <div class="box"></div>
+          <div class="cab"></div>
+          <div class="wheel w1"></div>
+          <div class="wheel w2"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- UNDERSTANDING -->
+  <section class="understand">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="tag" style="color:var(--timber);"><span style="width:28px;height:1px;background:var(--timber);display:inline-block;"></span>UNDERSTANDING</div>
+        <h2>これは「集客サイト」ではなく、<br>「信頼を可視化するサイト」だと理解しています。</h2>
+        <p>
+          新規のお客様を広く集めるためのサイトではなく、既にお取引のある企業様・これからご縁をいただく企業様に、
+          貴社の運営体制と現場の実直さを正しく伝えること。それが今回の本質的なゴールだと受け止めています。
+        </p>
+      </div>
+
+      <div class="understand-box">
+        <div class="col">
+          <h3>読み取ったご要望</h3>
+          <p>
+            4拠点の体制、保有車両、有資格者の在籍——数字や肩書きだけでなく、
+            現場で働く人と車両の「顔」が見えることで、取引先様に安心感が伝わるサイトを目指されています。
+            情報を詰め込みすぎない、静かな説得力のある構成が求められています。
+          </p>
+        </div>
+        <div class="divider"></div>
+        <div class="col">
+          <h3>設計で大切にしたいこと</h3>
+          <p>
+            堅実さと温かみは、一見両立が難しいテーマです。
+            Kairosでは、ネイビーとウッドトーンを基調にした落ち着いた配色と、
+            提供いただく写真を活かした余白設計で、
+            「堅すぎず、軽すぎない」トーンを具体的な画面としてお届けします。
+          </p>
+        </div>
+      </div>
+
+      <div class="fleet-strip">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUE -->
+  <section class="value">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="tag">WHAT KAIROS OFFERS</div>
+        <h2>物流の現場を知るつもりで、<br>設計・実装・運用までを一貫して担います。</h2>
+        <p>デザインを作って終わりではなく、ドメイン移行やサーバー設定、公開後の更新まで、継続してお付き合いできる体制でご提案します。</p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <span class="num">01</span>
+          <h3>信頼感を軸にした情報設計</h3>
+          <p>会社概要・拠点紹介・保有車両・取引先一覧など、10ページ相当の情報を、迷わず読み進められる階層構造に整理します。</p>
+        </div>
+        <div class="card">
+          <span class="num">02</span>
+          <h3>現場写真を活かすデザイン</h3>
+          <p>ご提供いただく従業員・車両・倉庫の写真を主役に、余白とレイアウトで「温かみ」を演出。装飾に頼らない構成にします。</p>
+        </div>
+        <div class="card">
+          <span class="num">03</span>
+          <h3>拠点・車両情報の見やすい整理</h3>
+          <p>全4拠点の詳細や保有トラック台数を、一覧性と比較しやすさを意識したフォーマットで設計し、取引先様の安心材料にします。</p>
+        </div>
+        <div class="card">
+          <span class="num">04</span>
+          <h3>ドメイン移行・サーバー対応</h3>
+          <p>既存ドメインをお使いいただいたまま、サーバー設定・移行・公開作業まで責任を持って対応します。</p>
+        </div>
+        <div class="card">
+          <span class="num">05</span>
+          <h3>公開後の継続保守</h3>
+          <p>お知らせ更新・写真差し替え・ページ追加など、公開後も柔軟に対応できる保守プランを別途ご提案いたします。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section class="schedule">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="tag" style="color:var(--timber);"><span style="width:28px;height:1px;background:var(--timber);display:inline-block;"></span>FLOW &amp; SCHEDULE</div>
+        <h2>3月の公開希望から逆算した、<br>無理のない進行イメージ</h2>
+        <p>ワイヤー・ラフ案、素材のご準備がこれからでも問題ありません。お打ち合わせを重ねながら、一緒に形を固めていきます。</p>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="month">STEP 01｜ヒアリング・ご提案</div>
+          <h3>事業内容・拠点情報の整理とサイト構成の設計</h3>
+          <p>事業内容、4拠点の詳細、保有車両、取引先様の情報を整理しながら、全体のページ構成と導線をご提案します。</p>
+        </div>
+        <div class="tl-item">
+          <div class="month">STEP 02｜デザイン</div>
+          <h3>トップページ・主要ページのデザイン作成</h3>
+          <p>提供いただく写真を活かしたトップページデザインを先行してご確認いただき、方向性をすり合わせます。</p>
+        </div>
+        <div class="tl-item">
+          <div class="month">STEP 03｜実装・レスポンシブ対応</div>
+          <h3>全ページ実装、スマートフォン・タブレット対応</h3>
+          <p>お問い合わせフォームの設置、SEOの基本対応を含め、全10ページ程度を実装します。</p>
+        </div>
+        <div class="tl-item">
+          <div class="month">STEP 04｜移行・公開</div>
+          <h3>ドメイン移行・サーバー設定・公開</h3>
+          <p>既存ドメインの移行とサーバー設定を行い、3月の公開目標に向けて最終調整を行います。</p>
+        </div>
+        <div class="tl-item">
+          <div class="month">STEP 05｜運用</div>
+          <h3>継続的な更新・保守サポート</h3>
+          <p>お知らせ掲載や写真差し替え、将来的なページ追加にも対応する保守プランへ移行します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="closing">
+    <div class="wrap">
+      <h2>堅実な現場に、<span>静かな説得力</span>のあるサイトを。</h2>
+      <p>
+        自己紹介・実績・概算お見積り・制作環境・保守体制などの詳細は、
+        改めて個別にご案内させていただきます。まずは一度、お話しさせてください。
+      </p>
+      <a href="#" class="btn">Kairosに相談してみる →</a>
+      <div class="footnote">Kairos — Web制作・システム開発チーム ／ 本ページは個別案件向けのご提案資料です</div>
+    </div>
+  </section>
+
+</body>
+</html>
